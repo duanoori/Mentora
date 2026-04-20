@@ -2,22 +2,103 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Mentora</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentora - AI Chat Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="app-wrapper">
+        <!-- Sidebar (hidden on mobile) -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">🧠</div>
+                    <span>Mentora</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="sidebar-content">
+                <div class="new-chat-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    New Chat
+                </div>
+                <div class="chat-history">
+                    <div class="history-item active">
+                        <div class="history-avatar">🧑</div>
+                        <div class="history-info">
+                            <div class="history-title">Current Conversation</div>
+                            <div class="history-preview">Ask something...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-<div class="chat-container">
-    <div class="header">🧠 Mentora</div>
+        <!-- Main Chat Container -->
+        <div class="main-container">
+            <!-- Header -->
+            <header class="chat-header">
+                <div class="header-content">
+                    <button class="sidebar-btn" id="mobileSidebarToggle">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M4 18L12 12L4 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="header-brand">
+                        <div class="brand-icon">🧠</div>
+                        <h1 class="brand-name">Mentora</h1>
+                        <div class="status-indicator"></div>
+                    </div>
+                    <div class="header-actions">
+                        <button class="clear-chat-btn" title="Clear chat">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M19 4H5.5L4.707 4.293L4 5V19L4.707 19.707L5.5 19H19V5L18.293 4.293L17.5 4H19Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M8 8V16M16 8V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </header>
 
-    <div id="chat-box" class="chat-box"></div>
+            <!-- Messages Container -->
+            <div id="chat-box" class="messages-container">
+                <div class="welcome-screen">
+                    <div class="welcome-icon">🧠</div>
+                    <h2>Welcome to Mentora</h2>
+                    <p>Your intelligent AI assistant is ready to help. Ask anything!</p>
+                </div>
+            </div>
 
-    <div class="input-area">
-        <input id="user-input" type="text" placeholder="Ask something..." />
-        <button onclick="sendMessage()">Send</button>
+            <!-- Input Area -->
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <div class="input-group">
+                        <input 
+                            id="user-input" 
+                            type="text" 
+                            placeholder="Ask Mentora anything..." 
+                            autocomplete="off"
+                        >
+                        <button class="send-btn" id="sendBtn">
+                            <svg class="send-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M2 21L23 12L2 3V10L17 12L2 14V21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-</div>
 
-<script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
