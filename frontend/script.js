@@ -148,43 +148,17 @@ class MentoraChat {
      * Converts markdown to HTML with proper styling and security
      */
     renderMarkdown(text) {
-        if (!text || typeof text !== 'string') return '';
-        
+        if (!text) return '';
+
         try {
-            // Sanitize input first
-            const sanitizedText = text
-                .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
-                .replace(/on\w+="[^"]*"/gi, '');
-            
-            // Render with marked.js
-            const html = marked.parse(sanitizedText, this.markedOptions);
-            
-            // Create temporary element to process links and security
-            const tempDiv = document.createElement('div');
-            tempDiv.innerHTML = html;
-            
-            // Secure links
-            const links = tempDiv.querySelectorAll('a');
-            links.forEach(link => {
-                link.target = '_blank';
-                link.rel = 'noopener noreferrer nofollow';
-                link.style.color = '#3b82f6';
-                link.style.textDecoration = 'underline';
-            });
-            
-            // Secure images
-            const images = tempDiv.querySelectorAll('img');
-            images.forEach(img => {
-                img.loading = 'lazy';
-                img.style.maxWidth = '100%';
-                img.style.height = 'auto';
-                img.style.borderRadius = '8px';
-            });
-            
-            return tempDiv.innerHTML;
-        } catch (error) {
-            console.warn('Markdown rendering failed:', error);
-            return this.escapeHtml(text);
+            const html = marked.parse(text, this.markedOptions);
+
+            // SAFE SANITIZATION (IMPORTANT)
+            return DOMPurify.sanitize(html);
+
+        } catch (e) {
+            console.warn("Markdown error:", e);
+            return this.escapeHtml(text).replace(/\n/g, "<br>");
         }
     }
     
