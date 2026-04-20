@@ -1,18 +1,18 @@
 """
-Mentora AI Module
+Mentora AI Module - FIXED
 Handles Gemini API integration with conversation context
 """
 
 import os
 import google.generativeai as genai
 from dotenv import load_dotenv
-from typing import List, Dict
+from typing import List, Dict, Any
 
 load_dotenv()
 genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
 
 model = genai.GenerativeModel(
-    model_name="gemini-1.5-flash",  # Updated to stable model
+    model_name="gemini-2.5-flash-lite",
     system_instruction="""
 You are Mentora, an AI Study Assistant designed to help students understand concepts clearly and effectively.
 
@@ -60,27 +60,46 @@ def format_context_for_ai(context: List[Dict[str, str]]) -> str:
     
     formatted = "Previous conversation:\n\n"
     for msg in context:
-        role = "You" if msg["role"] == "user" else "Mentora"
-        formatted += f"{role}: {msg['content']}\n\n"
+        # SAFE ACCESS - Fix string index error
+        role = msg.get("role", "unknown") if isinstance(msg, dict) else "unknown"
+        content = msg.get("content", "") if isinstance(msg, dict) else str(msg)
+        
+        role_display = "You" if role == "user" else "Mentora"
+        formatted += f"{role_display}: {content}\n\n"
     
     return formatted
 
-def get_ai_response_with_context(context: List[Dict[str, str]]) -> str:
-    """
-    Get AI response using conversation context.
-    context format: [{"role": "user/assistant", "content": "..."}]
-    """
+def get_ai_response(context: List[Dict[str, Any]]) -> str:
     try:
-        # Prepare full prompt with context
-        context_text = format_context_for_ai(context)
-        current_user_message = context[-1]["content"] if context and context[-1]["role"] == "user" else ""
-        
-        full_prompt = f"{context_text}Now respond to this message:\n\n**Current question:** {current_user_message}"
-        
-        # Generate response
-        response = model.generate_content(full_prompt)
+        if not context:
+            return "Hello! I'm Mentora, your study assistant. What would you like to learn about today?"
+
+        # Build Gemini-compatible history
+        history = []
+        for msg in context[:-1]:  # all except latest message
+            if isinstance(msg, dict) and "role" in msg and "content" in msg:
+                role = "user" if msg["role"] == "user" else "model"
+                history.append({
+                    "role": role,
+                    "parts": [msg["content"]]
+                })
+
+        # Get latest user message
+        last_msg = context[-1]
+        current_user_message = (
+            last_msg.get("content", "")
+            if isinstance(last_msg, dict)
+            else str(last_msg)
+        )
+
+        # Start chat session
+        chat = model.start_chat(history=history)
+
+        # Send message
+        response = chat.send_message(current_user_message)
+
         return response.text.strip()
-    
+
     except Exception as e:
         print(f"AI generation error: {e}")
-        return "I'm having trouble processing that right now. Could you try rephrasing your question?"
+        return "Something went wrong. Try again."
