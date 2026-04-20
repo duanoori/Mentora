@@ -70,6 +70,7 @@ class MentoraChat {
         this.chatBox.classList.add('smooth-scroll');
         
         this.updateSendButtonState();
+        this.loadHistory();
     }
     
     autoResizeInput() {
@@ -92,7 +93,7 @@ class MentoraChat {
                 <div class="welcome-screen">
                     <div class="welcome-icon">🧠</div>
                     <h2>Welcome to Mentora</h2>
-                    <p>Your intelligent AI assistant is ready to help. Ask anything! <br><small>Supports <strong>bold</strong>, *italics*, lists, code blocks, and more.</small></p>
+                    <p>Your intelligent AI assistant is ready to help. Ask anything! <br></p>
                 </div>
             `;
             this.scrollToBottom();
@@ -350,6 +351,31 @@ class MentoraChat {
             `;
             this.updateSendButtonState();
             this.scrollToBottom();
+        }
+    }
+    async loadHistory() {
+        try {
+            const res = await fetch('http://127.0.0.1:5000/history');
+            const data = await res.json();
+
+            const history = data.history || [];
+
+            if (history.length === 0) return;
+
+            // Remove welcome screen
+            const welcome = this.chatBox.querySelector('.welcome-screen');
+            if (welcome) welcome.remove();
+
+            // Render messages
+            for (const msg of history) {
+                const sender = msg.role === 'user' ? 'user' : 'bot';
+                await this.addMessage(msg.content, sender);
+            }
+
+            this.scrollToBottom(false);
+
+        } catch (err) {
+            console.error("History load failed:", err);
         }
     }
 }
