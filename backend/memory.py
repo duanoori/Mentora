@@ -1,5 +1,5 @@
 """
-Mentora Chat Memory Manager - EXTRA SAFETY
+Mentora Chat Memory Manager
 File-based conversation memory system
 """
 

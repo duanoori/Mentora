@@ -1,6 +1,5 @@
 /**
- * Mentora - Modern Chat Application with Markdown Support
- * Uses marked.js for rich text rendering
+ * Mentora - Modern Chat Application
  */
 
 class MentoraChat {
@@ -17,7 +16,6 @@ class MentoraChat {
         this.isTyping = false;
         this.isLoading = false;
         
-        // Configure marked.js for safe rendering
         this.markedOptions = {
             breaks: true,
             gfm: true,
@@ -144,10 +142,7 @@ class MentoraChat {
         this.isTyping = false;
     }
     
-    /**
-     * RENDER MARKDOWN SAFELY
-     * Converts markdown to HTML with proper styling and security
-     */
+    // Converts markdown to HTML with proper styling and security
     renderMarkdown(text) {
         if (!text) return '';
 
@@ -163,18 +158,12 @@ class MentoraChat {
         }
     }
     
-    /**
-     * ESCAPE PLAIN TEXT (fallback)
-     */
     escapeHtml(text) {
         const div = document.createElement('div');
         div.textContent = text;
         return div.innerHTML;
     }
     
-    /**
-     * FIXED addMessage with Markdown Support
-     */
     async addMessage(text, sender) {
         // Remove welcome screen if it exists
         const welcomeScreen = this.chatBox.querySelector('.welcome-screen');
@@ -216,9 +205,6 @@ class MentoraChat {
         return messageId;
     }
     
-    /**
-     * Enhance message with interactive features
-     */
     enhanceMessage(wrapper, sender) {
         const bubble = wrapper.querySelector('.message-bubble');
         if (!bubble) return;

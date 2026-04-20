@@ -1,5 +1,5 @@
 """
-Mentora AI Module - FIXED
+Mentora AI Module
 Handles Gemini API integration with conversation context
 """
 
@@ -60,7 +60,6 @@ def format_context_for_ai(context: List[Dict[str, str]]) -> str:
     
     formatted = "Previous conversation:\n\n"
     for msg in context:
-        # SAFE ACCESS - Fix string index error
         role = msg.get("role", "unknown") if isinstance(msg, dict) else "unknown"
         content = msg.get("content", "") if isinstance(msg, dict) else str(msg)
         
@@ -74,7 +73,6 @@ def get_ai_response(context: List[Dict[str, Any]]) -> str:
         if not context:
             return "Hello! I'm Mentora, your study assistant. What would you like to learn about today?"
 
-        # Build Gemini-compatible history
         history = []
         for msg in context[:-1]:  # all except latest message
             if isinstance(msg, dict) and "role" in msg and "content" in msg:
