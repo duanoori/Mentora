@@ -7,11 +7,29 @@ document.getElementById("user-input").addEventListener("keypress", function (e) 
 function addMessage(text, sender) {
     let chatBox = document.getElementById("chat-box");
 
+    let wrapper = document.createElement("div");
+    wrapper.style.display = "flex";
+    wrapper.style.alignItems = "flex-end";
+    wrapper.style.gap = "8px";
+    wrapper.style.justifyContent = sender === "user" ? "flex-end" : "flex-start";
+
     let msg = document.createElement("div");
     msg.classList.add("message", sender);
     msg.innerText = text;
 
-    chatBox.appendChild(msg);
+    let avatar = document.createElement("div");
+    avatar.innerText = sender === "user" ? "🧑" : "🤖";
+    avatar.style.fontSize = "18px";
+
+    if (sender === "user") {
+        wrapper.appendChild(msg);
+        wrapper.appendChild(avatar);
+    } else {
+        wrapper.appendChild(avatar);
+        wrapper.appendChild(msg);
+    }
+
+    chatBox.appendChild(wrapper);
     chatBox.scrollTop = chatBox.scrollHeight;
 }
 
